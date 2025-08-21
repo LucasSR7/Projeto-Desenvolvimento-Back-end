@@ -1,0 +1,36 @@
+Suprimentos
+GET - http://localhost:8080/suprimentos
+Autenticação: ADM_SUPRIMENTOS
+
+GET - http://localhost:8080/suprimentos/{id}
+Autenticação: ADM_SUPRIMENTOS
+
+POST - http://localhost:8080/suprimentos
+Autenticação: ADM_SUPRIMENTOS
+{
+  "nome": "Luvas descartáveis",
+  "descricao": "Luvas de procedimento em látex, tamanho médio",
+  "quantidadeEstoque": 500,
+  "unidadeMedida": "caixas",
+  "unidade": {
+    "id": 1
+  }
+}
+
+
+PUT - http://localhost:8080/suprimentos/{id}
+Autenticação: ADM_SUPRIMENTOS
+colocar unidade id válido
+{
+  "nome": "Luvas descartáveis",
+  "descricao": "Luvas de procedimento em látex, tamanho grande",
+  "quantidadeEstoque": 450,
+  "unidadeMedida": "caixas",
+  "unidade": {
+    "id": 1
+  }
+}
+
+
+DELETE - http://localhost:8080/suprimentos/{id}
+Autenticação: ADM_SUPRIMENTOS

@@ -1,0 +1,23 @@
+Exames
+
+GET - http://localhost:8080/exames
+Autenticação: ADM_GERAL
+
+GET - http://localhost:8080/exames{id}
+Autenticação: ADM_GERAL
+
+POST - http://localhost:8080/exames
+Autenticação: PROFISSIONAL
+SOMENTE PROFISSIONAIS QUE TENHAM  ALGUMA CONSULTA COM STATUS "REALIZADA" COM O PACIENTE(id)
+{
+  "tipo": "SANGUE",
+  "resultado": "Aguardando",
+  "dataAgendada": "2025-07-16T10:30:00",
+  "paciente": {
+    "id": 16
+  },
+  "unidade": {
+    "id": 1
+  }
+}
+

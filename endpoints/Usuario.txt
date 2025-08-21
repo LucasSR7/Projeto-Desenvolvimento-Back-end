@@ -1,0 +1,36 @@
+Usuario
+
+GET - http://localhost:8080/usuarios
+Autenticação: ADM_GERAL
+
+GET - http://localhost:8080/usuarios/{id}
+Autenticação: ADM_GERAL
+
+POST - http://localhost:8080/usuarios
+Autenticação: LIVRE
+Tipo aceitos: ADM_HOSPITALAR, PACIENTE, ADM_SUPRIMENTOS, PROFISSIONAL, ADM_TI, ADM_FINANCEIRO, ADM_GERAL;
+Colocar unidade existente.
+{
+  "email": "admin@vidaplus.com",
+  "senhaHash": "123456", 
+  "tipo": "ADM_GERAL",
+  "ativo": true,
+  "unidade": {
+    "id": 1
+  }
+}
+
+PUT - http://localhost:8080/usuarios/{id} - ADM_GERAL
+Autenticação: ADM_GERAL
+Tipos aceitos: ADM_HOSPITALAR, PACIENTE, ADM_SUPRIMENTOS, PROFISSIONAL, ADM_TI, ADM_FINANCEIRO, ADM_GERAL
+Colocar unidade existente.
+{
+  "email": "joao.sosauza240@email.com",
+  "senhaHash": "123456",
+  "tipo": "PACIENTE",
+  "ativo": false,
+  "unidade": {
+    "id": 1
+  }
+}
+

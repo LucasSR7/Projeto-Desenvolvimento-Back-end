@@ -1,0 +1,45 @@
+Profissional
+
+GET - http://localhost:8080/profissionais
+Autenticação: ADM_HOSPITALAR, ADM_GERAL
+
+GET - http://localhost:8080/profissionais/{id}
+Autenticação: ADM_HOSPITALAR, ADM_GERAL
+
+GET - http://localhost:8080/profissionais/unidade/{unidadeId}
+Autenticação: ADM_GERAL
+buscar pacientes por unidade
+
+POST - http://localhost:8080/profissionais
+Autenticação: ADM_GERAL
+Colocar usuario id existente
+Tipos de cargo: 'Médico', 'Enfermeiro', 'Técnico'
+status ENUM('Ativo', 'Inativo') DEFAULT 'Ativo',
+{
+  "nome": "Dr. Carlos",
+  "registroProfissional": "CRM122456",
+  "especialidade": "Urologista",
+  "cargo": "Médico",
+  "contato": "carlos@hospital.com",
+  "status": "Ativo",
+  "usuario": {
+    "id": 47
+  }
+}
+
+PUT -  http://localhost:8080/profissionais/{id}
+Autenticação: ADM_GERAL
+Colocar usuario id existente
+{
+  "nome": "Dr. Carlos",
+  "registroProfissional": "CRM122456",
+  "especialidade": "Urologista",
+  "cargo": "Médico",
+  "contato": "carlos@hospital.com",
+  "status": "Ativo",
+  "usuario": {
+    "id": 47
+  }
+}
+
+

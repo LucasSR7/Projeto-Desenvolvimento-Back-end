@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EndPoints Vida Plus</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+
+  <table class="table table-striped-columns">
+    <h4>Usuario e Login</h4>
+    <thead>
+      <tr>
+        <th>Ação</th>
+        <th>Método</th>
+        <th>Endpoint</th>
+        <th>Tipo de Autenticação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Cadastro Usuário</td>
+        <td>POST</td>
+        <td>/usuarios</td>
+        <td>Livre</td>
+      </tr>
+      <tr>
+        <td><strong>Login Usuário</strong></td>
+        <td><strong>POST</strong></td>
+        <td><strong>/auth/login</strong></td>
+        <td><strong>Livre</strong></td>
+      </tr>
+      <tr>
+        <td>Listar Usuários</td>
+        <td>GET</td>
+        <td>/usuarios</td>
+        <td>ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Listar usuários por ID</td>
+        <td>GET</td>
+        <td>/usuarios/{id}</td>
+        <td>ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Alterar Usuários</td>
+        <td>PUT</td>
+        <td>/usuarios/{id}</td>
+        <td>ADM_GERAL</td>
+      </tr>
+    </tbody>
+  </table>
+  <hr>
+
+  <table class="table table-striped-columns">
+    <h4>Profissional</h4>
+    <thead>
+      <tr>
+        <th>Ação</th>
+        <th>Método</th>
+        <th>Endpoint</th>
+        <th>Tipo de Autenticação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Listar Profissionais</td>
+        <td>GET</td>
+        <td>/profissionais</td>
+        <td>ADM_HOSPITALAR, ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Listar Profissionais por ID</td>
+        <td>GET</td>
+        <td>/profissionais/{id}</td>
+        <td>ADM_HOSPITALAR, ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Listar profissionais por unidade</td>
+        <td>GET</td>
+        <td>/profissionais/unidade/{unidadeId}</td>
+        <td>ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Cadastrar Profissional</td>
+        <td>POST</td>
+        <td>/profissionais</td>
+        <td>ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Atualizar Profissional</td>
+        <td>PUT</td>
+        <td>/profissionais/{id}</td>
+        <td>ADM_GERAL</td>
+      </tr>
+    </tbody>
+  </table>
+  <hr>
+
+  <table class="table table-striped-columns">
+    <h4>Paciente</h4>
+    <thead>
+      <tr>
+        <th>Ação</th>
+        <th>Método</th>
+        <th>Endpoint</th>
+        <th>Tipo de Autenticação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Listar Pacientes</td>
+        <td>GET</td>
+        <td>/pacientes</td>
+        <td>ADM_HOSPITALAR, ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Listar Pacientes por ID</td>
+        <td>GET</td>
+        <td>/pacientes/{id}</td>
+        <td>ADM_HOSPITALAR, ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Listar Pacientes por unidade</td>
+        <td>GET</td>
+        <td>/pacientes/unidade/{unidadeId}</td>
+        <td>ADM_HOSPITALAR</td>
+      </tr>
+      <tr>
+        <td>Cadastrar Paciente</td>
+        <td>POST</td>
+        <td>/pacientes</td>
+        <td>ADM_HOSPITALAR, ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Atualizar Paciente</td>
+        <td>PUT</td>
+        <td>/pacientes/{id}</td>
+        <td>ADM_HOSPITALAR, ADM_GERAL</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+  <table class="table table-striped-columns">
+    <h4>Consulta</h4>
+    <thead>
+      <tr>
+        <th>Ação</th>
+        <th>Método</th>
+        <th>Endpoint</th>
+        <th>Tipo de Autenticação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Listar Consultas</td>
+        <td>GET</td>
+        <td>/consultas</td>
+        <td>ADM_HOSPITALAR, ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Listar Consultas por ID</td>
+        <td>GET</td>
+        <td>/consultas/{id}</td>
+        <td>ADM_HOSPITALAR, ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Paciente lista suas consultas</td>
+        <td>GET</td>
+        <td>/consultas/paciente/minhas</td>
+        <td>PACIENTE</td>
+      </tr>
+      <tr>
+        <td>Profissional lista suas consultas</td>
+        <td>GET</td>
+        <td>/consultas/profissional/minhas</td>
+        <td>PROFISSIONAL</td>
+      </tr>
+      <tr>
+        <td>Agendamento Consulta</td>
+        <td>POST</td>
+        <td>/consultas/agendamento</td>
+        <td>ADM_HOSPITALAR</td>
+      </tr>
+      <tr>
+        <td>Agendamento Consulta Paciente</td>
+        <td>POST</td>
+        <td>/consultas/agendamento/paciente</td>
+        <td>PACIENTE, ADM_HOSPITALAR</td>
+      </tr>
+      <tr>
+        <td>Cancelar consulta</td>
+        <td>PUT</td>
+        <td>/consultas/{id}/cancelar</td>
+        <td>PACIENTE</td>
+      </tr>
+      <tr>
+        <td>Atualizar consulta (telemedicina)</td>
+        <td>PUT</td>
+        <td>/consultas/{id}/telemedicina </td>
+        <td>ADM_HOSPITALAR</td>
+      </tr>
+      <tr>
+        <td>Atualizar consulta</td>
+        <td>PUT</td>
+        <td>/consultas/{id} </td>
+        <td>ADM_HOSPITALAR,ADM_GERAL</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+  <table class="table table-striped-columns">
+    <h4>Prescrição</h4>
+    <thead>
+      <tr>
+        <th>Ação</th>
+        <th>Método</th>
+        <th>Endpoint</th>
+        <th>Tipo de Autenticação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Listar Prescrições</td>
+        <td>GET</td>
+        <td>/prescricoes</td>
+        <td>PROFISSIONAL, ADM_GERAL E ADM_HOSPITALAR</td>
+      </tr>
+      <tr>
+        <td>Listar prescrição por ID</td>
+        <td>GET</td>
+        <td>/prescricoes/{id}</td>
+        <td>PROFISSIONAL, ADM_GERAL E ADM_HOSPITALAR</td>
+      </tr>
+      <tr>
+        <td>Cadastrar Prescrição</td>
+        <td>POST</td>
+        <td>/prescricoes</td>
+        <td>PROFISSIONAL</td>
+      </tr>
+      <tr>
+        <td>Alterar Prescrição</td>
+        <td>PUT</td>
+        <td>/prescricoes/{id}</td>
+        <td>PROFISSIONAL</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+  <table class="table table-striped-columns">
+    <h4>Prontuário</h4>
+    <thead>
+      <tr>
+        <th>Ação</th>
+        <th>Método</th>
+        <th>Endpoint</th>
+        <th>Tipo de Autenticação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Listar Prontuários</td>
+        <td>GET</td>
+        <td>/prontuarios</td>
+        <td>ADM_GERAL, PROFISSIONAL</td>
+      </tr>
+      <tr>
+        <td>Listar prontuário por ID</td>
+        <td>GET</td>
+        <td>/prontuarios/{id}</td>
+        <td>ADM_GERAL, PROFISSIONAL</td>
+      </tr>
+      <tr>
+        <td>Listar histórico paciente</td>
+        <td>GET</td>
+        <td>/prontuarios/historico/{idPaciente}</td>
+        <td>PROFISSIONAL</td>
+      </tr>
+      <tr>
+        <td>Cadastrar Prontuário</td>
+        <td>POST</td>
+        <td>/prontuarios/{id}</td>
+        <td>PROFISSIONAL do tipo Enfermeiro</td>
+      </tr>
+      <tr>
+        <td>Alterar Prontuário</td>
+        <td>PUT</td>
+        <td>/prontuarios/{id}</td>
+        <td>PROFISSIONAL</td>
+      </tr>
+    </tbody>
+  </table>
+  <hr>
+  <table class="table table-striped-columns">
+    <h4>Exames</h4>
+    <thead>
+      <tr>
+        <th>Ação</th>
+        <th>Método</th>
+        <th>Endpoint</th>
+        <th>Tipo de Autenticação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Listar Exames</td>
+        <td>GET</td>
+        <td>/exames</td>
+        <td>ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Listar exames por ID</td>
+        <td>GET</td>
+        <td>/exames/{id}</td>
+        <td>ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Cadastrar Exames</td>
+        <td>POST</td>
+        <td>/exames</td>
+        <td>PROFISSIONAL</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+  <table class="table table-striped-columns">
+    <h4>Leitos</h4>
+    <thead>
+      <tr>
+        <th>Ação</th>
+        <th>Método</th>
+        <th>Endpoint</th>
+        <th>Tipo de Autenticação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Listar Leitos</td>
+        <td>GET</td>
+        <td>/leitos</td>
+        <td>ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Listar leitos por ID</td>
+        <td>GET</td>
+        <td>/leitos/{id}</td>
+        <td>ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Cadastrar Leitos</td>
+        <td>POST</td>
+        <td>/leitos</td>
+        <td>ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Cadastrar Leitos</td>
+        <td>PUT</td>
+        <td>/leitos/{id}</td>
+        <td>ADM_GERAL</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+  <table class="table table-striped-columns">
+    <h4>Internações</h4>
+    <thead>
+      <tr>
+        <th>Ação</th>
+        <th>Método</th>
+        <th>Endpoint</th>
+        <th>Tipo de Autenticação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Listar Internações</td>
+        <td>GET</td>
+        <td>/internacoes</td>
+        <td>ADM_HOSPITALAR, ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Listar internações por ID</td>
+        <td>GET</td>
+        <td>/internacoes/{id}</td>
+        <td>ADM_HOSPITALAR, ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Cadastrar Internações</td>
+        <td>POST</td>
+        <td>/internacoes</td>
+        <td>ADM_HOSPITALAR</td>
+      </tr>
+      <tr>
+        <td>Alterar Internação</td>
+        <td>PUT</td>
+        <td>/internacoes/{id}</td>
+        <td>ADM_HOSPITALAR</td>
+      </tr>
+      <tr>
+        <td>Efetivar alta internação</td>
+        <td>PUT</td>
+        <td>/internacoes/{id}/alta</td>
+        <td>ADM_HOSPITALAR</td>
+      </tr>
+    </tbody>
+  </table>
+  <hr>
+  <table class="table table-striped-columns">
+    <h4>Unidade</h4>
+    <thead>
+      <tr>
+        <th>Ação</th>
+        <th>Método</th>
+        <th>Endpoint</th>
+        <th>Tipo de Autenticação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Listar Unidades</td>
+        <td>GET</td>
+        <td>/unidades</td>
+        <td>ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Listar unidades por ID</td>
+        <td>GET</td>
+        <td>/unidades/{id}</td>
+        <td>ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Cadastrar Unidade</td>
+        <td>POST</td>
+        <td>/unidades</td>
+        <td>ADM_GERAL</td>
+      </tr>
+      <tr>
+        <td>Alterar Unidade</td>
+        <td>PUT</td>
+        <td>/unidades/{id}</td>
+        <td>ADM_GERAL</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+  <table class="table table-striped-columns">
+    <h4>Suprimentos</h4>
+    <thead>
+      <tr>
+        <th>Ação</th>
+        <th>Método</th>
+        <th>Endpoint</th>
+        <th>Tipo de Autenticação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Listar Suprimentos</td>
+        <td>GET</td>
+        <td>/suprimentos</td>
+        <td>ADM_SUPRIMENTOS</td>
+      </tr>
+      <tr>
+        <td>Listar suprimentos por ID</td>
+        <td>GET</td>
+        <td>/suprimentos/{id}</td>
+        <td>ADM_SUPRIMENTOS</td>
+      </tr>
+      <tr>
+        <td>Cadastrar Suprimentos</td>
+        <td>POST</td>
+        <td>/suprimentos</td>
+        <td>ADM_SUPRIMENTOS</td>
+      </tr>
+      <tr>
+        <td>Alterar Suprimento</td>
+        <td>PUT</td>
+        <td>/suprimentos/{id}</td>
+        <td>ADM_SUPRIMENTOS</td>
+      </tr>
+      <tr>
+        <td>Deletar Suprimento</td>
+        <td>DELETE</td>
+        <td>/suprimentos/{id}</td>
+        <td>ADM_SUPRIMENTOS</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+  <table class="table table-striped-columns">
+    <h4>Financeiro</h4>
+    <thead>
+      <tr>
+        <th>Ação</th>
+        <th>Método</th>
+        <th>Endpoint</th>
+        <th>Tipo de Autenticação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Listar Finanças</td>
+        <td>GET</td>
+        <td>/financeiros</td>
+        <td>ADM_FINANCEIRO</td>
+      </tr>
+      <tr>
+        <td>Listar finanças por ID</td>
+        <td>GET</td>
+        <td>/financeiros/{id}</td>
+        <td>ADM_FINANCEIRO</td>
+      </tr>
+      <tr>
+        <td>Cadastrar Finanças</td>
+        <td>POST</td>
+        <td>/financeiros</td>
+        <td>ADM_FINANCEIRO</td>
+      </tr>
+      <tr>
+        <td>Alterar Finanças</td>
+        <td>PUT</td>
+        <td>/financeiros/{id}</td>
+        <td>ADM_FINANCEIRO</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+</body>
+</html>

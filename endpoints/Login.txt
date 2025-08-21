@@ -1,0 +1,6 @@
+POST - http://localhost:8080/auth/login
+Autenticação: LIVRE
+{
+  "username": "carlos@vidaplus.com",
+  "password": "123456"
+}

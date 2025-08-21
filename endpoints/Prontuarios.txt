@@ -1,0 +1,38 @@
+Prontuarios
+
+GET - http://localhost:8080/prontuarios
+Autenticação: ADM_GERAL, PROFISSIONAL
+
+GET - http://localhost:8080/prontuarios/{id}
+Autenticação: ADM_GERAL, PROFISSIONAL
+
+GET - http://localhost:8080/prontuarios/historico/{idPaciente}
+Autenticação: PROFISSIONAL
+
+POST - http://localhost:8080/prontuarios
+Autenticação: PROFISSIONAL do tipo ENFERMEIRO
+Colocar id paciente existente
+Colocar da apenas data sem hora
+{
+  "data": "2025-07-10",
+  "diagnostico": "Paciente apresenta sintomas de gripe e febre alta.",
+  "historicoClinico": "Paciente com histórico de alergias sazonais e asma controlada.",
+  "paciente": {
+    "id": 1
+  }
+}
+
+PUT - http://localhost:8080/prontuarios/{id}
+Autenticação: PROFISSIONAL
+Colocar id prontuario existente
+Colocar id paciente existente
+Colocar da apenas data sem hora
+{
+  "data": "2025-07-15",
+  "diagnostico": "Diagnóstico atualizado do paciente",
+  "historicoClinico": "Histórico clínico atualizado detalhado",
+  "paciente": {
+    "id": 1
+  }
+}
+

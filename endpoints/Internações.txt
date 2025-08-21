@@ -1,0 +1,46 @@
+Internações
+
+GET - http://localhost:8080/internacoes
+Autenticação: ADM_HOSPITALAR, ADM_GERAL
+
+GET - http://localhost:8080/internacoes{id}
+Autenticação: ADM_HOSPITALAR, ADM_GERAL
+
+
+POST - http://localhost:8080/internacoes
+Autenticação: ADM_HOSPITALAR
+Colocar pacienteId, unidadeId e leitoId válido
+data no padrão do json
+{
+  "pacienteId": 1,
+  "unidadeId": 1,
+  "leitoId": 1,
+  "dataEntrada": "2025-08-12T15:30:00-03:00",
+  "dataAlta": null,
+  "motivo": "Queda com fratura exposta",
+  "observacoesEntrada": "Paciente chegou consciente, com dor intensa na perna.",
+  "observacoesSaida": null
+}
+
+
+PUT - http://localhost:8080/internacoes/{id}
+Autenticação: ADM_HOSPITALAR
+Colocar pacienteId, unidadeId e leitoId válido
+{
+  "pacienteId": 1,
+  "unidadeId": 1,
+  "leitoId": 1,
+  "dataEntrada": "2025-08-14T10:30:00+00:00",
+  "dataAlta": "2025-08-20T15:45:00+00:00",
+  "motivo": "Cirurgia programada",
+  "observacoesEntrada": "Paciente chegou estável",
+  "observacoesSaida": "Alta médica concedida"
+}
+
+
+PUT - http://localhost:8080/internacoes/{id}/alta
+Autenticação: ADM_HOSPITALAR
+{
+  "dataAlta": "2025-07-10T14:00:00-03:00",
+  "observacoes": "Paciente recebeu alta sem complicações."
+}

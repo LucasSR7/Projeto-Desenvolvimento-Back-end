@@ -1,0 +1,28 @@
+Unidade
+
+GET - http://localhost:8080/unidades
+Autenticação: ADM_GERAL
+
+GET - http://localhost:8080/unidades{id}
+Autenticação: ADM_GERAL
+
+POST - http://localhost:8080/unidades
+Autenticação: ADM_GERAL
+tipo ENUM('Hospital', 'Clínica', 'Laboratório') NOT NULL,
+{
+  "nome": "Unidade Norte",
+  "endereco": "Rua Princesa Isabel, 1662,  - Bairro Médio",
+  "tipo": "Laboratório",
+  "telefone": "(21) 93247-3254"
+}
+
+
+PUT - http://localhost:8080/unidades{id}
+Autenticação: ADM_GERAL
+{
+  "nome": "Unidade Norte ",
+  "endereco": "Rua Nova, 123455",
+  "tipo": "Clínica",
+  "telefone": "(11) 99999-9999"
+}
+

@@ -1,0 +1,30 @@
+Prescrições
+
+GET - http://localhost:8080/prescricoes
+Autenticação: PROFISSIONAL, ADM_GERAL E ADM_HOSPITALAR
+
+GET - http://localhost:8080/prescricoes{id}
+Autenticação: PROFISSIONAL, ADM_GERAL E ADM_HOSPITALAR
+
+
+POST - http://localhost:8080/prescricoes
+Autenticação: PROFISSIONAL
+Colocar id paciente e consulta válidos.
+Apenas médicos podem criar prescrições.
+{
+  "descricao": "Tomar 1 comprimido de paracetamol a cada 8 horas por 5 dias.",
+  "paciente": {
+    "id": 2
+  },
+  "consulta": {
+    "id": 1
+  }
+}
+
+
+PUT - http://localhost:8080/prescricoes/{id}
+Autenticação: PROFISSIONAL
+Apenas médicos podem atualizar prescrições.
+{
+  "descricao": "Tomar 2 comprimidos de ibuprofeno a cada 8 horas por 7777 dias."
+}

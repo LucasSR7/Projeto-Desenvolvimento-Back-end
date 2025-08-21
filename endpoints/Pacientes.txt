@@ -1,0 +1,41 @@
+Pacientes
+
+GET - http://localhost:8080/pacientes
+Autenticação: ADM_GERAL, ADM_HOSPITALAR
+
+GET - http://localhost:8080/pacientes/{id}
+Autenticação: ADM_GERAL, ADM_HOSPITALAR
+
+GET - http://localhost:8080/pacientes/unidade/{unidadeId}
+Autenticação: ADM_HOSPITALAR
+buscar pacientes por unidade
+
+POST - http://localhost:8080/pacientes
+Autenticação: ADM_GERAL, ADM_HOSPITALAR
+Verifica CPF cadastrado e tamanho nos digitos
+{
+  "nome": "Lucas Silva",
+  "cpf": "46481821812",
+  "telefone": "(11) 91234-5678",
+  "endereco": "Rua das Flores, 123",
+  "dataNascimento": "1980-08-15",
+  "usuarioId": 30
+}
+
+
+PUT - http://localhost:8080/pacientes/{id}
+Autenticação: ADM_GERAL, ADM_HOSPITALAR
+{
+  "nome": "Nome Atualizado",
+  "cpf": "12345678900",
+  "telefone": "11999999999",
+  "dataNascimento": "1990-01-01",
+  "endereco": "Rua Exemplo, 123",
+  "usuario": {
+    "id": 6,
+    "email": "novoemail@exemplo.com",
+    "senhaHash": "novasenha123",
+    "tipo": "PACIENTE",
+    "ativo": true
+  }
+}

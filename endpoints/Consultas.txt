@@ -1,0 +1,77 @@
+Consultas
+
+GET - http://localhost:8080/consultas
+Autenticação: ADM_GERAL, ADM_HOSPITALAR
+
+
+GET - http://localhost:8080/consultas/{id}
+Autenticação: ADM_GERAL, ADM_HOSPITALAR
+
+GET - http://localhost:8080/consultas/paciente/minhas
+Autenticação: PACIENTE
+
+GET - http://localhost:8080/consultas/profissional/minhas
+Autenticação: PROFISSIONAL
+
+POST - http://localhost:8080/consultas/agendamento - ADM_HOSPITALAR
+Autenticação: ADM_HOSPITALAR
+Tipo: PRESENCIAL, ONLINE - PRECISA SER UPPERCASE
+Status: REALIZADA CANCELADA, AGENDADADA - PRECISA SER UPPERCASE
+Validação com horário já agendadado
+
+{
+  "dataHora": "2025-07-16T14:00:00",
+  "tipo": "ONLINE",
+  "status": "AGENDADA",
+  "notas": "Consulta online com Dra. Ana",
+  "paciente": {
+    "id": 16
+  },
+  "profissional": {
+    "id": 1
+  }
+}
+
+POST - http://localhost:8080/consultas/agendamento/paciente - PACIENTE
+Autenticação: PACIENTE, ADM_HOSPITALAR
+Tipo: PRESENCIAL, ONLINE - PRECISA SER UPPERCASE
+Status: REALIZADA CANCELADA, AGENDADADA - PRECISA SER UPPERCASE
+Validação com horário já agendadado
+
+{
+  "dataHora": "2025-07-20T13:00:00",
+  "tipo": "ONLINE",
+  "status": "AGENDADA",
+  "notas": "Consulta de retorno sobre exames recentes.",
+  "profissional": {
+    "id": 1
+  }
+}
+
+PUT - http://localhost:8080/consultas/{id}/cancelar - PACIENTE
+Autenticação: PACIENTE
+
+PUT - http://localhost:8080/consultas/{id}/telemedicina - ADM_HOSPITALAR
+Autenticação: ADM_HOSPITALAR
+{
+  "linkAcesso": "https://meet.google.com/xyz-abcd-123",
+  "plataforma": "Google Meet"
+}
+
+
+PUT - http://localhost:8080/consultas/{id}
+Autenticação: ADM_GERAL, ADM_HOSPITALAR
+Tipo: PRESENCIAL, ONLINE - PRECISA SER UPPERCASE
+Status: REALIZADA CANCELADA, AGENDADADA - PRECISA SER UPPERCASE
+{
+  "dataHora": "2025-07-15T10:30:00",
+  "tipo": "PRESENCIAL",
+  "status": "AGENDADA",
+  "notas": "Paciente solicitou horário alterado",
+  "paciente": {
+    "id": 16
+  },
+  "profissional": {
+    "id": 2
+  }
+}

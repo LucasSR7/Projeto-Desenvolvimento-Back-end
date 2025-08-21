@@ -1,0 +1,34 @@
+Leitos
+
+GET - http://localhost:8080/leitos
+Autenticação: ADM_GERAL
+
+GET - http://localhost:8080/leitos{id}
+Autenticação: ADM_GERAL
+
+POST - http://localhost:8080/leitos
+Autenticação: ADM_GERAL
+status ENUM('Disponível', 'Ocupado', 'Manutenção') DEFAULT 'Disponível',
+tipo ENUM('UTI', 'Enfermaria', 'Semi-Intensivo') NOT NULL,
+{
+  "numero": "A101",
+  "status": "Disponível",
+  "tipo": "Enfermaria",
+  "unidade": {
+    "id": 1
+  }
+}
+
+PUT - http://localhost:8080/leitos/{id}
+Autenticação: ADM_GERAL
+status ENUM('Disponível', 'Ocupado', 'Manutenção') DEFAULT 'Disponível',
+tipo ENUM('UTI', 'Enfermaria', 'Semi-Intensivo') NOT NULL,
+{
+  "numero": "A101",
+  "status": "Disponível",
+  "tipo": "Enfermaria",
+  "unidade": {
+    "id": 1
+  }
+}
+

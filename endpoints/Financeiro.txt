@@ -1,0 +1,38 @@
+Financeiro
+GET - http://localhost:8080/financeiros
+Autenticação: ADM_FINANCEIRO
+
+GET - http://localhost:8080/financeiros{id}
+Autenticação: ADM_FINANCEIRO
+
+POST - http://localhost:8080/financeiros
+Autenticação: ADM_FINANCEIRO
+{
+  "titulo": "Relatório Semanal",
+  "descricao": "Relatório de despesas da semana 3",
+  "dataGeracao": "2025-07-20",
+  "periodoInicio": "2025-07-14",
+  "periodoFim": "2025-07-20",
+  "totalReceita": 20000.00,
+  "totalDespesa": 15000.00,
+  "unidade": {
+    "id": 1
+  }
+}
+
+
+PUT - http://localhost:8080/financeiros{id}
+Autenticação: ADM_FINANCEIRO
+colocar unidade id válido.
+{
+  "titulo": "Relatório Revisado",
+  "descricao": "Atualização com valores corrigidos",
+  "dataGeracao": "2025-07-20",
+  "periodoInicio": "2025-07-14",
+  "periodoFim": "2025-07-20",
+  "totalReceita": 21000.00,
+  "totalDespesa": 15800.00,
+  "unidade": {
+    "id": 1
+  }
+}
